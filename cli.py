@@ -135,7 +135,10 @@ def workflow_response(body, backend):
         "final_output": "",
     }
 
-    return app.invoke(initial_state)["final_output"]
+    result= app.invoke(initial_state)
+    if not result["test_result"]:
+        raise RuntimeError(result["final_output"])
+    return result["final_output"]
 
 
 def handle(conn, body, limit, backend, agent):

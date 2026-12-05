@@ -165,7 +165,7 @@ class CoderAgentTests(unittest.TestCase):
         )
         with patch:
             result = self.agent({"original_task": "set x", "plan": "assign x"})
-        self.assertEqual(set(result), {"code"})
+        self.assertEqual(result["file_paths"], ["a.py"])
         self.assertIn("x = 1", result["code"])
 
     def test_refusal_and_turn_limit_raise(self):

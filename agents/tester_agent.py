@@ -95,7 +95,7 @@ class TesterAgent:
 
         if self.backend == "local":
             response_text = local_client.complete(
-                SYSTEM_PROMPT, prompt, model=self.model, max_tokens=1024
+                SYSTEM_PROMPT, prompt, model=self.model, max_tokens=4096
             )
         elif self.backend == "subscription":
             response_text = self._run_subscription(prompt)
@@ -114,6 +114,11 @@ class TesterAgent:
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": prompt}],
         )
+
+        if response.stop_reason != "end-turn":
+            raise TesterError(
+                f"Tester evaluation did not finish: {response.stop_reason}"
+            )
 
         return "\n".join(
             block.text.strip()
