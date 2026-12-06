@@ -132,6 +132,51 @@ class LocalAgentTests(unittest.TestCase):
         with patch:
             self.assertEqual(cli.claude_response("hello", "local"), "I am Claude and will not act.")
 
+    def test_workflow_keeps_unchanged_files_on_retry(self):
+        plan= completion(
+            '{"tasks": [{"id": 1, "description": "Build a greeting", ' \
+            '"assigned_to": "coder", "depends_on": []}]}'
+        )
+        initial_files= completion(tool_calls=[
+            tool_call("main", "write_file", {
+                "path": "main.py",
+                "content": "from greeting import message\nprint(message)\n",
+            }),
+            tool_call("greeting", "write_file", {
+                "path": "greeting.py",
+                "content": "message= 'Goodbye'\n",
+            }),
+        ])
+        revision= completion(tool_calls=[
+            tool_call("edit", "edit_file", {
+                "path": "greeting.py",
+                "old_text": "Goodbye",
+                "new_text": "Hello",
+            }),
+        ])
+        patch, calls= fake_post(
+            plan,
+            initial_files,
+            completion("Created both files."),
+            completion('{"test_result": false, "test_feedback": "Use Hello."}'),
+            revision,
+            completion("Updated greeting.py."),
+            completion('{"test_result": true, "test_feedback": "Correct."}')
+        )
+
+        with tempfile.TemporaryDirectory() as workdir:
+            with patch, mock.patch(
+                "agents.coder_agent.CoderAgent",
+                side_effect= lambda backend: CoderAgent(workdir=workdir, backend=backend)
+            ):
+                result= cli.workflow_response("Print Hello using two files.", "local")
+
+        tester_prompt= calls[-1]["json"]["messages"][-1]["content"]
+        for output in (tester_prompt, result):
+            self.assertIn("# --- main.py ---", output)
+            self.assertIn("# --- greeting.py ---", output)
+            self.assertIn("message= 'Hello'", output)
+
 
 class LocalCoderTests(unittest.TestCase):
     def setUp(self):
