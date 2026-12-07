@@ -1,0 +1,29 @@
+.header {
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    background-color: #0f127a;
+    color: white;
+}
+.header-brand{
+    display:flex;
+    align-items: center;
+    gap: 14px;
+}
+.header-brand svg{
+    color: #818cf8;
+}
+.header-brand h1 {
+    margin: 0;
+    font-size: 24px;
+}
+.header-brand p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #94a3b8;
+}
+.header-label {
+    font-size: 14px;
+    color: #cbd5e1;
+}
