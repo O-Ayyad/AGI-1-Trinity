@@ -1,0 +1,80 @@
+.execution-workspace {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.workspace-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.workspace-heading h2 {
+  font-size: 24px;
+  margin: 0;
+  color: #0f172a;
+}
+
+.new-task-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #c7d2fe;
+  background: white;
+  color: #4f46e5;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.new-task-button:hover {
+  background: #eef2ff;
+}
+
+.submitted-prompt {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.submitted-prompt-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #4f46e5;
+}
+
+.submitted-prompt-heading h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.submitted-prompt p {
+  color: #1e293b;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 0;
+}
+
+.execution-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+  color: #64748b;
+}
+
+.execution-loading svg {
+  color: #6366f1;
+}
+
+.execution-loading h3 {
+  color: #334155;
+  margin-bottom: 0;
+}

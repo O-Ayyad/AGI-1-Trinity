@@ -115,7 +115,7 @@ class TesterAgent:
             messages=[{"role": "user", "content": prompt}],
         )
 
-        if response.stop_reason != "end-turn":
+        if response.stop_reason != "end_turn":
             raise TesterError(
                 f"Tester evaluation did not finish: {response.stop_reason}"
             )

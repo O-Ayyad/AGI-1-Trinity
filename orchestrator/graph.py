@@ -12,16 +12,24 @@ from .coder_adapter import run_coder
 from .tester_adapter import run_tester
 
 
-def build_orchestrator(planner_agent, coder_agent, tester_agent):
-    """The agents are provided as functions so they can be replaced without changing the graph."""
+def build_orchestrator(planner_agent, coder_agent, tester_agent, on_progress=None):
+    """Build the workflow and optionally report agent progress."""
+
+    def report_progress(agent, status):
+        if on_progress is not None:
+            on_progress(agent, status)
+
 
     def planner_node(state):
+        report_progress("Planner", "Running")
         print("\n[Planner] Creating the task plan...", flush=True)
         result = run_planner(state, planner_agent)
         print(result["plan"], flush=True)
+        report_progress("Planner", "Completed")
         return result
 
     def coder_node(state):
+        report_progress("Coder", "Running")
         attempt = state["retry_count"] + 1
         print(f"\n[Coder] Working on attempt {attempt}...", flush=True)
         if state["retry_count"] > 0:
@@ -29,13 +37,17 @@ def build_orchestrator(planner_agent, coder_agent, tester_agent):
                 f"Revision feedback: {state['test_feedback']}",
                 flush=True,
             )
-        return run_coder(state, coder_agent)
+        result= run_coder(state, coder_agent)
+        report_progress("Coder", "Completed")
+        return result
 
     def tester_node(state):
+        report_progress("Tester", "Running")
         print("\n[Tester] Evaluating the solution...", flush=True)
         result = run_tester(state, tester_agent)
         status = "PASS" if result["test_result"] else "FAIL"
         print(f"[Tester] {status}", flush=True)
+        report_progress("Tester", "Completed" if result["test_result"] else "Failed")
         print(result["test_feedback"], flush=True)
         return result
 
