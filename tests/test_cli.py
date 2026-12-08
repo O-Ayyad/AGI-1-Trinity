@@ -33,7 +33,7 @@ class PromptFileTests(unittest.TestCase):
         self.result = os.path.join(self.tmp.name, "result.txt")
         self.db = os.path.join(self.tmp.name, "context.db")
 
-    def run_main(self, text):
+    def run_main(self, text, agent="ack"):
         with open(self.prompt, "w", encoding="utf-8") as handle:
             handle.write(text)
         argv = [
@@ -45,7 +45,7 @@ class PromptFileTests(unittest.TestCase):
             "--db",
             self.db,
             "--agent",
-            "ack",
+            agent,
         ]
         with mock.patch("sys.argv", argv):
             return cli.main()
@@ -70,6 +70,19 @@ class PromptFileTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_main("   \n")
 
+    def test_workflow_returns_nonzero_after_exhausting_tester_retries(self):
+        planner= mock.Mock(return_value={"plan": "Make hellp.py"})
+        coder= mock.Mock(return_value={"code": "print('hi')"})
+        tester=mock.Mock(return_value={"test_result": False, "test_feedback": "Wrong greeting"})
+
+        with mock.patch("agents.planner_agent.planner_agent", planner), mock.patch(
+            "agents.coder_agent.CoderAgent", return_value=coder
+        ), mock.patch("agents.tester_agent.TesterAgent", return_value=tester):
+            status= self.run_main("say hello", agent="workflow")
+
+        self.assertEqual(status, 1)
+        self.assertEqual(tester.call_count, 3)
+        self.assertFalse(os.path.exists(self.result))
 
 if __name__ == "__main__":
     unittest.main()

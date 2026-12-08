@@ -113,7 +113,7 @@ def coder_response(body, rows, backend):
     return f"{output.summary}\n\nfiles changed:\n{changed}"
 
 
-def workflow_response(body, backend):
+def run_workflow(body, backend, on_progress=None):
     from agents.coder_agent import CoderAgent
     from agents.planner_agent import planner_agent
     from agents.tester_agent import TesterAgent
@@ -123,6 +123,7 @@ def workflow_response(body, backend):
         functools.partial(planner_agent, backend=backend),
         CoderAgent(backend=backend),
         TesterAgent(backend=backend),
+        on_progress=on_progress,
     )
     initial_state = {
         "original_task": body,
@@ -135,7 +136,13 @@ def workflow_response(body, backend):
         "final_output": "",
     }
 
-    return app.invoke(initial_state)["final_output"]
+    return app.invoke(initial_state)
+
+def workflow_response(body, backend):
+    result= run_workflow(body, backend)
+    if not result["test_result"]:
+        raise RuntimeError(result["final_output"])
+    return result["final_output"]
 
 
 def handle(conn, body, limit, backend, agent):

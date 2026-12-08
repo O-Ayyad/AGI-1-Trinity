@@ -1,0 +1,92 @@
+.prompt-container{
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    background-color: white;
+    border: 1px solid #dce1ed;
+    border-radius:20px;
+    padding: 20px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.prompt-container:focus-within{
+    border-color: #818cf8;
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.12);
+}
+.prompt-container textarea{
+    min-height: 120px;
+    width:100%;
+    padding:12px;
+    border: none;
+    background: transparent;
+    resize:none;
+    outline:none;
+    color:#1e293b;
+    font-size: 16px;
+    line-height: 1.6;
+}
+.prompt-container textarea::placeholder{
+    color: #94a3b8;
+}
+.prompt-container textarea:focus{
+    border: none;
+    outline: none;
+    box-shadow: 0 0 0 3px #e0e7ff;
+}
+.prompt-container p{
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.prompt-heading {
+    display:flex;
+    align-items:center;
+    gap: 10px;
+}
+.prompt-heading svg {
+    color:#6366f1
+}
+
+.prompt-heading h2 {
+    margin: 0;
+    font: size 22px;
+}
+
+
+.prompt-actions {
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.execution-label{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #64748b;
+}
+.execution-label svg{
+    color:#818cf8;
+}
+.prompt-actions button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #4f46e5;
+    color:white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.prompt-actions button:hover:not(:disabled){
+    background-color: #4338ca;
+}
+.prompt-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

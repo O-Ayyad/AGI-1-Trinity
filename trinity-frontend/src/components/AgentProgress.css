@@ -1,0 +1,139 @@
+
+.agent-progress {
+    width: 100%;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-heading h3 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 18px;
+}
+
+.progress-heading span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.agent-workflow {
+    display: flex;
+    justify-content: space-between;
+    margin: 32px 0;
+}
+
+.workflow-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.workflow-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: calc(50% + 35px);
+    width: calc(100% - 70px);
+    height: 2px;
+    background: #cbd5e1;
+}
+
+.workflow-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+}
+
+.workflow-step h4 {
+    color: #1e293b;
+    margin: 12px 0 6px;
+}
+
+.workflow-step span {
+    font-size: 13px;
+}
+
+.completed {
+    color: #059669;
+}
+
+.completed .workflow-icon {
+    background: #d1fae5;
+}
+
+.completed:not(:last-child)::after {
+    background: #059669;
+}
+
+.running {
+    color: #4f46e5;
+}
+
+.running .workflow-icon {
+    background: #e0e7ff;
+}
+
+.running svg {
+    animation: spin 1.5s linear infinite;
+}
+
+.waiting {
+    color: #94a3b8;
+}
+
+.waiting .workflow-icon {
+    background: #f1f5f9;
+}
+
+.progress-track {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #4f46e5;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .running svg {
+        animation: none;
+    }
+}
+.failed {
+    color: #dc2626;
+}
+
+.failed .workflow-icon {
+    background: #fee2e2;
+}

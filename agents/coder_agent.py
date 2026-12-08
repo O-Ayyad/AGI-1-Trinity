@@ -10,6 +10,7 @@ from pathlib import Path
 from agents import local_client
 from agents.config import BACKENDS, DEFAULT_WORKDIR, default_model
 from agents.tool_layer import TOOL_DEFINITIONS, ToolError, ToolLayer
+from collections.abc import Collection
 
 DEFAULT_EFFORT = os.environ.get("CODER_EFFORT", "high")
 MAX_TOOL_TURNS = int(os.environ.get("CODER_MAX_TURNS", "25"))
@@ -98,18 +99,24 @@ class CoderAgent:
             + (", ".join(previous_output.files) or "none")
             + ". Read them from the working directory before changing them."
         )
-        return self._run(previous_output.plan, message)
+        return self._run(previous_output.plan, message, previous_output.files)
 
     def __call__(self, coder_input: dict) -> dict:
 
         # Adapter for the orchestrator: takes its coder_input dict and returns {"code": str}
         plan = Plan(request=coder_input["original_task"], steps=[coder_input["plan"]])
         if "test_feedback" in coder_input:
-            previous = Output(plan=plan, summary=coder_input.get("code", ""), files={})
-            return {"code": self.revise_solution(coder_input["test_feedback"], previous).code}
-        return {"code": self.generate_solution(plan).code}
+            previous = Output(
+                plan=plan,
+                summary=coder_input.get("code", ""),
+                files=dict.fromkeys(coder_input.get("file_paths", ()), ""),
+            )
+            output= self.revise_solution(coder_input["test_feedback"], previous)
+        else:
+            output=self.generate_solution(plan)
+        return {"code": output.code, "file_paths": list(output.files)}
 
-    def _run(self, plan: Plan, message: str) -> Output:
+    def _run(self, plan: Plan, message: str, previous_paths: Collection[str]=()) -> Output:
         before = self.tools.snapshot()
         if self.backend == "local":
             summary = self._run_local(plan.context, message)
@@ -118,20 +125,19 @@ class CoderAgent:
         else:
             summary = self._run_api(plan.context, message)
         after = self.tools.snapshot()
-        changed = sorted(
-            path
-            for path, mtime in after.items()
-            if before.get(path) != mtime
-            and "__pycache__" not in Path(path).parts
-            and Path(path).suffix.lower() not in {".pyc", ".pyo"}
-        )
-        files = {}
-        for path in changed:
+
+        files ={}
+        for path, mtime in sorted(after.items()):
+            if path not in previous_paths and before.get(path) == mtime:
+                continue
+            if "__pycache__" in Path(path).parts or Path(path).suffix.lower() in {".pyc", ".pyo"}:
+                continue
             try:
-                files[path] = self.tools.read_file(path)
+                files[path]= self.tools.read_file(path)
             except ToolError as exc:
-                files[path] = f"({exc})"
+                files[path]= f"({exc})"
         return Output(plan=plan, summary=summary, files=files)
+
 
     def _run_api(self, context: list[Interaction], message: str) -> str:
         import anthropic
