@@ -1,6 +1,7 @@
 import { Network } from "lucide-react";
 import PromptInput from "../components/PromptInput";
 import ExecutionWorkspace from "../components/ExecutionWorkspace";
+import ProjectDetails from "../components/ProjectDetails";
 import "./Dashboard.css";
 import { useState } from "react";
 import { runWorkflow } from "../services/workflow";
@@ -60,23 +61,26 @@ function Dashboard() {
                 onReset={handleReset}
                 />
             ) : (
-                <div className="dashboard-content">
-                    <section className="welcome-section">
-                        <div className="trinity-logo">
-                            <Network size={38}/>
-                        </div>
-                        <h1>From idea to execution.</h1>
-                        <p>
-                            Three intelligent agents. One coordinated solution.
+                <div className="landing-layout">
+                    <div className="dashboard-content">
+                        <section className="welcome-section">
+                            <div className="trinity-logo">
+                                <Network size={38}/>
+                            </div>
+                            <h1>From idea to execution.</h1>
+                            <p>
+                                Three intelligent agents. One coordinated solution.
+                            </p>
+                        </section>
+
+                        <PromptInput onSubmit={handleSubmit} />
+
+                        {error && <p role="alert">{error}</p>}
+                        <p className="dashboard-footer">
+                            Powered by LangGraph. Coordinated by Trinity
                         </p>
-                    </section>
-
-                    <PromptInput onSubmit={handleSubmit} />
-
-                    {error && <p role="alert">{error}</p>}
-                    <p className="dashboard-footer">
-                        Powered by LangGraph. Coordinated by Trinity
-                    </p>
+                    </div>
+                    <ProjectDetails />
                 </div>
             )}
         </main>

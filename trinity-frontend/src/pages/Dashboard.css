@@ -22,6 +22,14 @@
     align-items: center;
     gap: 24px;
 }
+.landing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(390px, 0.8fr);
+    align-items: center;
+    gap: 38px;
+    width: 100%;
+    max-width: 1320px;
+}
 .welcome-section {
     margin-bottom: 32px;
     text-align: center;
@@ -76,5 +84,15 @@
 @keyframes workflow-spin {
     to {
         transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 1050px) {
+    .dashboard {
+        justify-content: flex-start;
+    }
+    .landing-layout {
+        grid-template-columns: 1fr;
+        max-width: 800px;
     }
 }
