@@ -2,6 +2,8 @@
 
 A multi-agent coding assistant. A Planner breaks your prompt into tasks, a Coder writes and runs the code inside a sandboxed workspace, and a Tester checks the result. Failed tests send feedback back to the Coder, up to two retries.
 
+**Project website:** [Trinity — Team and Project Details](https://arobovic.me/AGI-1-Trinity/#project-details)
+
 ## Structure
 
 ```
@@ -19,7 +21,6 @@ A multi-agent coding assistant. A Planner breaks your prompt into tasks, a Coder
 │   ├── tool_layer.py    sandboxed file and code tools
 │   └── coder_mcp.py     the same tools as an MCP server
 ├── orchestrator/        LangGraph workflow: planner -> coder -> tester -> retry/finish
-├── vscode-extension/    right-click "Trinity: Run on Selection" for VS Code
 ├── tests/
 ├── Dockerfile
 ├── compose.yaml
@@ -74,6 +75,24 @@ pip install -r requirements.txt
 python main.py
 ```
 
+## Run the web app
+
+Configure your model backend in `.env` as described above. Then start Flask from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python -m flask --app web_api run --port 5000
+```
+
+Leave Flask running. Open a second terminal in the repository root and start the frontend:
+
+```bash
+cd trinity-frontend
+npm ci
+npm run dev
+```
+Open the local URL that Vite prints.
+
 Prompt history is kept in `data/context.db`. Use `--history` to print it and `--reset` to clear it. For scripts, `--prompt-file` reads the prompt from a file and `--result-file` writes the final response to one; the exit code is non-zero when a prompt fails.
 
 ## VS Code
@@ -84,5 +103,4 @@ Prompt history is kept in `data/context.db`. Use `--history` to print it and `--
 
 ```bash
 python -m unittest discover -s tests -t .
-cd vscode-extension && npm test
 ```
