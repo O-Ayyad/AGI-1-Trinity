@@ -11,8 +11,10 @@ function Header() {
                     <p>Multi-Agent Orchestrator</p>
                 </div>
             </div>
-            <span className="header-label">
-            </span>
+            <nav className="header-links" aria-label="Project links">
+                <a href="#project-details">Project</a>
+                <a href="https://github.com/O-Ayyad/AGI-1-Trinity" target="_blank" rel="noreferrer">GitHub</a>
+            </nav>
         </header>
 
     );
