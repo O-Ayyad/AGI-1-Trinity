@@ -36,7 +36,7 @@ function ProjectDetails() {
         <section className="project-details" id="project-details">
             <div className="project-details-content">
                 <div className="project-heading">
-                    <p className="project-eyebrow">AG1-01 · RED</p>
+                    <p className="project-eyebrow">AG1-01</p>
                     <h2>Autonomous Multi-Agent Task Orchestrator</h2>
                     <p>CS 4850 · Section 01 · Fall 2026 · Kennesaw State University</p>
                 </div>
@@ -54,6 +54,11 @@ function ProjectDetails() {
                 </div>
 
                 <div className="project-resources">
+                    <a href="http://localhost:5173">
+                        <Play size={22} />
+                        <span><strong>Launch Demo</strong><small>Open the locally running agent workflow</small></span>
+                        <ExternalLink size={18} />
+                    </a>
                     <a href="https://github.com/O-Ayyad/AGI-1-Trinity" target="_blank" rel="noreferrer">
                         <Code2 size={22} />
                         <span><strong>GitHub Repository</strong><small>View the project source code</small></span>
