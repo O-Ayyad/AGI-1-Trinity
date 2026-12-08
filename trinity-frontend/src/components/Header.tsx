@@ -12,6 +12,7 @@ function Header() {
                 </div>
             </div>
             <nav className="header-links" aria-label="Project links">
+                <a href="http://localhost:5173">Demo</a>
                 <a href="#project-details">Project</a>
                 <a href="https://github.com/O-Ayyad/AGI-1-Trinity" target="_blank" rel="noreferrer">GitHub</a>
             </nav>
